@@ -24,7 +24,7 @@ active together.
 ## Installation
 
 1. Create the folder:
-   `World of Warcraft\_classic_\Interface\AddOns\TrackerTrigger\`
+   `World of Warcraft\_forever_\Interface\AddOns\TrackerTrigger\`
 2. Copy `TrackerTrigger.toc` and `TrackerTrigger.lua` into it.
 3. Start the game and enable the addon in the AddOns list.
 
