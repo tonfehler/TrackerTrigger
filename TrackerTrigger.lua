@@ -114,9 +114,16 @@ end
 -- Run automatically after login and UI reload, not on every zone change
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_ENTERING_WORLD")
+frame:RegisterEvent("PLAYER_ALIVE")     -- Fires after releasing the spirit and after a resurrection
+frame:RegisterEvent("PLAYER_UNGHOST")   -- Fires when the player is no longer a ghost
 frame:SetScript("OnEvent", function(self, event, isInitialLogin, isReloadingUi)
-    if isInitialLogin or isReloadingUi then
-        C_Timer.After(START_DELAY, function() TryApply(PREFERRED, 1) end)
+    if event == "PLAYER_ENTERING_WORLD" then
+        if isInitialLogin or isReloadingUi then
+            C_Timer.After(START_DELAY, function() TryApply(PREFERRED, 1) end)
+        end
+    else
+        -- Player is alive again (after death): re-enable tracking, which may have been reset
+        C_Timer.After(RETRY_DELAY, function() TryApply(PREFERRED, 1) end)
     end
 end)
 
