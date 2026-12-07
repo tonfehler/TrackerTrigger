@@ -1,0 +1,6 @@
+## Interface: 120100,120105,11509,50504,20506,16001
+## Title: TrackerTrigger
+## Notes: Automatically enables Minerals or Herbs minimap tracking after login
+## Version: 1.0_TEST_07122026B
+
+TrackerTrigger.lua
